@@ -1,0 +1,119 @@
+.hero {
+  --accent-a: #00e5ff;
+  --accent-b: #ff2dab;
+
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  width: 100%;
+  overflow: hidden;
+  background: #07060a;
+  isolation: isolate;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.hero__canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.hero__canvas canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* Colored glow that reads as "the background" behind the mask — recolors
+   per active mask via the --accent-a/--accent-b custom properties, tweened
+   in Hero.tsx whenever the active mask changes. Sits above the (dark,
+   mostly-empty) canvas and blends additively, below the overlay UI. */
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 60% 45% at 24% 20%, color-mix(in srgb, var(--accent-a) 45%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 78% 82%, color-mix(in srgb, var(--accent-b) 40%, transparent), transparent 70%);
+  transition: none;
+}
+
+.hero__overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: clamp(1.5rem, 5vw, 4rem) 1.5rem;
+  pointer-events: none;
+}
+
+.hero__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: auto;
+}
+
+.hero__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(10px);
+  color: #f6f3fb;
+  font-family: "Inter", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero__switch:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent-a) 55%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent-a) 30%, transparent),
+    0 0 32px color-mix(in srgb, var(--accent-b) 35%, transparent);
+  transform: translateY(-1px);
+}
+
+.hero__switch:active:not(:disabled) {
+  transform: translateY(0px) scale(0.97);
+}
+
+.hero__switch:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.hero__switch-icon {
+  font-size: 1.05rem;
+  transform: rotate(0deg);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero__switch:active:not(:disabled) .hero__switch-icon {
+  transform: rotate(180deg);
+}
+
+.hero__hint {
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #756e85;
+}
